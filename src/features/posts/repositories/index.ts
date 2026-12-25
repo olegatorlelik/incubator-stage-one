@@ -56,7 +56,7 @@ class PostRepository extends MongoFieldWorker<IPostView, TDocumentPost> {
       return;
     }
 
-    const posts = await postModel.create<IPostInputParams>({
+    const posts = await postModel.create({
       ...post,
       id: uuidv4(),
       blogName: blog.name,
@@ -80,10 +80,7 @@ class PostRepository extends MongoFieldWorker<IPostView, TDocumentPost> {
       return false;
     }
 
-    const result = await postModel.updateOne<IPostInputParams>(
-      { id },
-      { $set: post }
-    );
+    const result = await postModel.updateOne({ id }, { $set: post });
 
     return result.acknowledged && result.modifiedCount !== 0;
   };

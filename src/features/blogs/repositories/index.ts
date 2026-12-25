@@ -64,7 +64,7 @@ class BlogsRepository extends MongoFieldWorker<IBlogView, TDocument> {
   public addBlog = async (
     blog: IBlogInputParams
   ): Promise<IBlogView | void> => {
-    const result = await blogsModel.create<IBlogInputParams>({
+    const result = await blogsModel.create({
       ...blog,
       id: uuidv4(),
     });

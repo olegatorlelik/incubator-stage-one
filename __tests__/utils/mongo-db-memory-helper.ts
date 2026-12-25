@@ -1,5 +1,6 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
+import os from 'os';
 
 let mongoDb: MongoMemoryServer;
 
@@ -8,7 +9,8 @@ const connect = async () => {
 
   const uri = mongoDb.getUri();
 
-  await mongoose.connect(uri);
+  // The driver loads "os" with a dynamic import(), which jest can't run, so pass it explicitly
+  await mongoose.connect(uri, { runtimeAdapters: { os } });
 };
 
 const disconnect = async () => {
